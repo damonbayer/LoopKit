@@ -142,6 +142,7 @@
 		434113BC20F2C56100D05747 /* CachedGlucoseObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434113BB20F2C56100D05747 /* CachedGlucoseObjectTests.swift */; };
 		434113BE20F2C72000D05747 /* CachedCarbObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434113BD20F2C72000D05747 /* CachedCarbObjectTests.swift */; };
 		434C5F9C2098352500B2FD1A /* QuantityFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434C5F9B2098352500B2FD1A /* QuantityFormatter.swift */; };
+		1C57D2142DD51E900070124F /* CarbAmountFormatStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C57D2132DD51E900070124F /* CarbAmountFormatStyle.swift */; };
 		434C5FA0209ABD4700B2FD1A /* QuantityFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434C5F9F209ABD4700B2FD1A /* QuantityFormatterTests.swift */; };
 		4352A73C20DECF0700CAC200 /* CGMManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4352A73B20DECF0600CAC200 /* CGMManager.swift */; };
 		5907D79087422A43F6904C39 /* DeviceManagerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EDC5C0D8D0ADADC90FB7896 /* DeviceManagerPlugin.swift */; };
@@ -607,6 +608,7 @@
 		A9E675B822713F4700E25293 /* StoredCarbEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8FE4E1C7291BD0073BE78 /* StoredCarbEntry.swift */; };
 		A9E675BD22713F4700E25293 /* HKQuantitySample+InsulinKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 437B064D1F2EB35800D95237 /* HKQuantitySample+InsulinKit.swift */; };
 		A9E675BF22713F4700E25293 /* QuantityFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 434C5F9B2098352500B2FD1A /* QuantityFormatter.swift */; };
+		1C57D2152DD51E900070124F /* CarbAmountFormatStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C57D2132DD51E900070124F /* CarbAmountFormatStyle.swift */; };
 		A9E675C022713F4700E25293 /* ServiceAuthentication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43F5035421059A8A009FA89A /* ServiceAuthentication.swift */; };
 		A9E675C122713F4700E25293 /* NewGlucoseSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 433BC7A620523DB7000B1200 /* NewGlucoseSample.swift */; };
 		A9E675C222713F4700E25293 /* InsulinMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8FEDF1C7294D50073BE78 /* InsulinMath.swift */; };
@@ -1213,6 +1215,7 @@
 		4348727C1CB626E500E55D75 /* reconcile_history_output.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = reconcile_history_output.json; sourceTree = "<group>"; };
 		434A01CF1F019D9100938125 /* DateAndDurationTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = DateAndDurationTableViewCell.xib; sourceTree = "<group>"; };
 		434C5F9B2098352500B2FD1A /* QuantityFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuantityFormatter.swift; sourceTree = "<group>"; };
+		1C57D2132DD51E900070124F /* CarbAmountFormatStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarbAmountFormatStyle.swift; sourceTree = "<group>"; };
 		434C5F9F209ABD4700B2FD1A /* QuantityFormatterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuantityFormatterTests.swift; sourceTree = "<group>"; };
 		434FB6471D70096A007B9C70 /* reservoir_history_with_continuity_holes.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = reservoir_history_with_continuity_holes.json; sourceTree = "<group>"; };
 		434FB6491D712158007B9C70 /* CommandResponseViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CommandResponseViewController.swift; sourceTree = "<group>"; };
@@ -2482,6 +2485,7 @@
 				1D24A8D424C896E100AB8DB9 /* Prescription.swift */,
 				842E40242F22D82F000CCCE0 /* Presets */,
 				434C5F9B2098352500B2FD1A /* QuantityFormatter.swift */,
+				1C57D2132DD51E900070124F /* CarbAmountFormatStyle.swift */,
 				C1CEBFDD29BB6C84007FD8A3 /* Resources */,
 				EE0E5C012F0A000000000003 /* ExerciseKit */,
 				43D8FDF31C7290350073BE78 /* SampleValue.swift */,
@@ -4162,6 +4166,7 @@
 				C187339229B9486200519CDF /* MutableCollection.swift in Sources */,
 				89AE2226228BC54C00BDFD85 /* TemporaryPreset.swift in Sources */,
 				434C5F9C2098352500B2FD1A /* QuantityFormatter.swift in Sources */,
+				1C57D2142DD51E900070124F /* CarbAmountFormatStyle.swift in Sources */,
 				43F503642106C78C009FA89A /* ServiceAuthentication.swift in Sources */,
 				A93761C125ED670200F6BE43 /* BluetoothProvider.swift in Sources */,
 				840A2DD32E399BD400D4E245 /* Modelv5ToModelv6.xcmappingmodel in Sources */,
@@ -4544,6 +4549,7 @@
 				E9A6D0E828DBCF5800DFF9D9 /* LoopNotificationUserInfoKey.swift in Sources */,
 				89AE222D228BC66E00BDFD85 /* Locked.swift in Sources */,
 				A9E675BF22713F4700E25293 /* QuantityFormatter.swift in Sources */,
+				1C57D2152DD51E900070124F /* CarbAmountFormatStyle.swift in Sources */,
 				A9E675C022713F4700E25293 /* ServiceAuthentication.swift in Sources */,
 				A9E675C122713F4700E25293 /* NewGlucoseSample.swift in Sources */,
 				A9E675C222713F4700E25293 /* InsulinMath.swift in Sources */,

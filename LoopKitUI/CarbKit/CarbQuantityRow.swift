@@ -10,22 +10,14 @@ import SwiftUI
 import LoopKit
 
 public struct CarbQuantityRow: View {
+    @Environment(\.locale) private var locale
     @Binding private var quantity: Double?
     @Binding private var isFocused: Bool
-    
+    @FocusState private var amountFocused: Bool
+
     private let title: String
     private let preferredCarbUnit: LoopUnit
-    
-    @State private var carbInput: String = ""
-    
-    private let formatter: NumberFormatter = {
-        let formatter = NumberFormatter()
-        formatter.numberStyle = .decimal
-        formatter.maximumIntegerDigits = 3
-        formatter.maximumFractionDigits = 1
-        return formatter
-    }()
-    
+
     public init(quantity: Binding<Double?>, isFocused: Binding<Bool>, title: String, preferredCarbUnit: LoopUnit = .gram) {
         self._quantity = quantity
         self._isFocused = isFocused
@@ -34,68 +26,38 @@ public struct CarbQuantityRow: View {
     }
 
     public var body: some View {
+        let format = CarbAmountFormatStyle(locale: locale)
+
         HStack(spacing: 2) {
             Text(title)
-                .foregroundColor(.primary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            
-            RowTextField(text: $carbInput, isFocused: $isFocused, maxLength: 5) {
-                $0.textAlignment = .right
-                $0.keyboardType = .decimalPad
-                $0.placeholder = "0"
-                $0.font = .preferredFont(forTextStyle: .body)
+                .layoutPriority(1)
+                .accessibilityHidden(true)
+
+            TextField(title, value: $quantity, format: format, prompt: Text(format.format(0)))
+                .keyboardType(.decimalPad)
+                .multilineTextAlignment(.trailing)
+                .focused($amountFocused)
+                .accessibilityLabel(Text(title))
+                .accessibilityIdentifier("textField_CarbsAmount")
+
+            Text(QuantityFormatter(for: preferredCarbUnit).localizedUnitStringWithPlurality())
+                .foregroundStyle(.secondary)
+        }
+        .onChange(of: isFocused, initial: true) { _, focused in
+            amountFocused = focused
+        }
+        .onChange(of: amountFocused) { _, focused in
+            if isFocused != focused {
+                isFocused = focused
             }
-            .onTapGesture {
-                // so that row does not lose focus on cursor move
-                if !isFocused {
-                    rowTapped()
+        }
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                if amountFocused {
+                    Spacer()
+                    Button("Done") { amountFocused = false }
                 }
             }
-            .accessibilityIdentifier("textField_CarbsAmount")
-            
-            carbUnitsLabel
-        }
-        .accessibilityElement(children: .combine)
-        .onChange(of: carbInput) { _, newValue in
-            updateQuantity(with: newValue)
-        }
-        .onChange(of: quantity) { _, newQuantity in
-            updateCarbInput(with: newQuantity)
-        }
-        .onAppear {
-            updateCarbInput(with: quantity)
-        }
-        .onTapGesture {
-            rowTapped()
-        }
-    }
-    
-    private var carbUnitsLabel: some View {
-        Text(QuantityFormatter(for: preferredCarbUnit).localizedUnitStringWithPlurality())
-            .foregroundColor(Color(.secondaryLabel))
-    }
-    
-    // Update quantity based on text field input
-    private func updateQuantity(with input: String) {
-        if let number = formatter.number(from: input) {
-            quantity = number.doubleValue
-        } else {
-            quantity = nil
-        }
-    }
-    
-    // Update text field input based on quantity
-    private func updateCarbInput(with newQuantity: Double?) {
-        if let value = newQuantity {
-            carbInput = formatter.string(from: NSNumber(value: value)) ?? ""
-        } else {
-            carbInput = ""
-        }
-    }
-    
-    private func rowTapped() {
-        withAnimation {
-            isFocused.toggle()
         }
     }
 }
